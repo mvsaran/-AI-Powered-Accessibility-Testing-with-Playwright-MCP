@@ -1,14 +1,101 @@
 # 🤖 AI-Powered Accessibility Testing with Playwright MCP
 
 ## 🎯 Project Creation Prompt
+```plaintext
+You are connected to the Playwright MCP server and can generate and execute code.
+I want you to do the following:
+
+Generate a Playwright test script in JavaScript that:
+1. Launches a Chromium browser
+2. Navigates to https://www.naukri.com/
+3. Injects the axe-core library into the page
+4. Runs a full WCAG 2.1 accessibility audit
+5. Collects results (ruleId, impact, description, selectors, suggested fixes)
+6. Prints a summary in console (total checks, passes, violations by severity)
+7. Saves three output files:
+   - AccessibilityReport.html (detailed HTML report)
+   - AccessibilityReport.csv (tabular results)
+   - AccessibilityReport.json (raw axe-core results)
+8. Execute this test automatically using the MCP Playwright runner
+
+Requirements for output:
+- Full Playwright+axe-core code for verification and reuse
+- Generated reports (HTML, CSV, JSON)
+- Summary showing:
+  - Total checks run
+  - Number of passes
+  - Number of violations by severity
+  - Top 3 critical issues
 ```
-Create an AI-powered accessibility testing framework using Playwright MCP that:
-1. Uses natural language commands to control browser automation
-2. Integrates axe-core for comprehensive accessibility testing
-3. Generates reports in multiple formats (HTML, CSV, JSON)
-4. Leverages AI for smart element targeting and test resilience
-5. Provides detailed accessibility violation analysis
-6. Supports testing across different pages and websites
+
+## 📚 Getting Started
+
+### 🔧 Prerequisites
+- Node.js (v14 or higher)
+- npm (v6 or higher)
+- Playwright MCP server running
+- Chrome/Chromium browser
+
+### 💻 Installation
+```bash
+# Clone the repository
+git clone https://github.com/mvsaran/AI-Powered-Accessibility-Testing-with-Playwright-MCP.git
+
+# Navigate to project directory
+cd AI-Powered-Accessibility-Testing-with-Playwright-MCP
+
+# Install dependencies
+npm install
+```
+
+### 🚀 Running the Tests
+```bash
+# Run the accessibility test for Naukri.com
+node tests/naukri_accessibility.spec.js
+
+# Run the accessibility test for LinkedIn
+node tests/linkedinAccessibility.spec.js
+```
+
+## 📊 Understanding the Reports
+
+### 1. HTML Report (`reports/accessibility_report.html`)
+- 🎨 Visual representation of all accessibility issues
+- 📝 Detailed explanations and suggested fixes
+- 🔍 Interactive elements to inspect violations
+- 📱 Responsive design for easy viewing
+
+### 2. CSV Report (`reports/accessibility_report.csv`)
+- 📈 Tabular format for data analysis
+- 📋 Fields include:
+  - Rule ID
+  - Impact Level
+  - Element Selector
+  - Issue Description
+  - Suggested Fix
+  - WCAG Criteria
+
+### 3. JSON Report (`reports/accessibility_report.json`)
+- 🔄 Raw axe-core results
+- 🔗 Complete violation details
+- 🛠️ Programmatic access to results
+- 📊 Perfect for custom analysis tools
+
+### 4. Console Output
+```plaintext
+=== Accessibility Audit Summary ===
+✅ Total Checks: 123
+✅ Passes: 89
+❌ Violations by Severity:
+   - Critical: 5
+   - Serious: 8
+   - Moderate: 12
+   - Minor: 9
+
+🚨 Top Critical Issues:
+1. Missing ARIA labels on interactive elements
+2. Insufficient color contrast ratio
+3. Keyboard navigation issues
 ```
 
 ## 🌟 Overview
@@ -20,25 +107,25 @@ This project demonstrates an innovative approach to accessibility testing by lev
 - 🔄 **Self-Healing Tests**: Automatically adapts to UI changes using AI-powered element detection
 - 🧠 **Context-Aware Automation**: Understands page structure and element relationships for more reliable testing
 
-### Framework Components
-1. **Playwright MCP**: Core automation engine that enables AI-driven browser control
-2. **axe-core**: Industry-standard accessibility testing library
-3. **AI Language Model**: Processes natural language commands and generates test scenarios
-4. **MCP Server**: Orchestrates test execution and manages browser automation
+### 🏗️ Framework Components
+1. 🎭 **Playwright MCP**: Core automation engine that enables AI-driven browser control
+2. 🎯 **axe-core**: Industry-standard accessibility testing library
+3. 🧠 **AI Language Model**: Processes natural language commands and generates test scenarios
+4. ⚙️ **MCP Server**: Orchestrates test execution and manages browser automation
 
 This combination creates a powerful, user-friendly framework for automated accessibility testing that requires no coding knowledge and provides comprehensive WCAG compliance verification.
 
-## AI and MCP Integration
-### Natural Language Control
+## 🤖 AI and MCP Integration
+### 🗣️ Natural Language Control
 - Use conversational prompts to initiate and control tests
 - AI interprets test requirements and generates appropriate test scenarios
 - Dynamic adaptation to different website structures
 
-### MCP Server Capabilities
-- **Codeless Automation**: Execute complex testing workflows without writing code
-- **Smart Element Detection**: AI-powered identification of accessibility elements
-- **Context-Aware Testing**: Adapts tests based on page content and structure
-- **Intelligent Reporting**: AI-enhanced analysis of accessibility violations
+### 🌟 MCP Server Capabilities
+- 🔄 **Codeless Automation**: Execute complex testing workflows without writing code
+- 🎯 **Smart Element Detection**: AI-powered identification of accessibility elements
+- 🧠 **Context-Aware Testing**: Adapts tests based on page content and structure
+- 📊 **Intelligent Reporting**: AI-enhanced analysis of accessibility violations
 
 ### Prompt-Based Testing
 Example prompts:
@@ -55,27 +142,27 @@ Example prompts:
 - Context-aware fix suggestions
 - Pattern recognition for common accessibility problems
 
-## Features
+## ⭐ Features
 
-### 1. Automated Testing Infrastructure
-- Integration with Playwright for browser automation
-- axe-core integration for accessibility testing
-- Support for WCAG 2.0 and 2.1 standards (Level A and AA)
-- Automated test execution through MCP server
+### 1. 🔄 Automated Testing Infrastructure
+- 🎭 Integration with Playwright for browser automation
+- 🎯 axe-core integration for accessibility testing
+- ✅ Support for WCAG 2.0 and 2.1 standards (Level A and AA)
+- 🤖 Automated test execution through MCP server
 
-### 2. Comprehensive Reporting
-- Multi-format reporting system:
-  - HTML reports with detailed violation information
-  - CSV export for data analysis
-  - JSON format for programmatic access
-  - Console summary output
+### 2. 📊 Comprehensive Reporting
+- 📈 Multi-format reporting system:
+  - 📱 HTML reports with detailed violation information
+  - 📑 CSV export for data analysis
+  - 🔧 JSON format for programmatic access
+  - 💻 Console summary output
 
-### 3. Validation Checks
-- HTML language attribute verification
-- ARIA compliance testing
-- Color contrast analysis
-- Keyboard navigation testing
-- Screen reader compatibility
+### 3. ✅ Validation Checks
+- 🌐 HTML language attribute verification
+- ♿ ARIA compliance testing
+- 🎨 Color contrast analysis
+- ⌨️ Keyboard navigation testing
+- 🔊 Screen reader compatibility
 
 ## Architecture and Workflow
 
@@ -128,29 +215,29 @@ graph TD
     F --> G[Multi-format Reports]
 ```
 
-### Workflow
-1. **User Input**
-   - Natural language prompts describing test requirements
-   - Test scope definition
-   - Target URL specification
+### 🔄 Workflow
+1. 👤 **User Input**
+   - 💬 Natural language prompts describing test requirements
+   - 🎯 Test scope definition
+   - 🌐 Target URL specification
 
-2. **AI Processing**
-   - Prompt interpretation
-   - Test scenario generation
-   - Context understanding
-   - Element identification strategy
+2. 🧠 **AI Processing**
+   - 📝 Prompt interpretation
+   - ⚡ Test scenario generation
+   - 🔍 Context understanding
+   - 🎯 Element identification strategy
 
-3. **MCP Server Orchestration**
-   - Command translation
-   - Browser automation
-   - Test execution
-   - Result collection
+3. ⚙️ **MCP Server Orchestration**
+   - 🔄 Command translation
+   - 🎭 Browser automation
+   - ▶️ Test execution
+   - 📥 Result collection
 
-4. **AI Analysis**
-   - Violation pattern recognition
-   - Priority determination
-   - Fix suggestion generation
-   - Impact assessment
+4. 🤖 **AI Analysis**
+   - 🔍 Violation pattern recognition
+   - ⚡ Priority determination
+   - 💡 Fix suggestion generation
+   - 📊 Impact assessment
 
 ## Project Structure
 ```
@@ -349,12 +436,5 @@ Contributions are welcome! Please read our contributing guidelines and submit pu
 ## License
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## Acknowledgments
-- Playwright team for the browser automation framework
-- Deque Systems for axe-core
-- The WCAG working group for accessibility guidelines
-- MCP Server team for the automation infrastructure
-- AI/ML teams for natural language processing capabilities
-
-## Support
-For support and questions, please create an issue in the repository or contact the maintenance team.
+## Author
+Saran Kumar
