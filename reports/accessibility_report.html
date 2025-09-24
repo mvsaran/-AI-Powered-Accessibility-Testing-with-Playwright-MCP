@@ -1,0 +1,46 @@
+
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Accessibility Audit Report</title>
+            <style>
+                body { font-family: Arial, sans-serif; margin: 20px; }
+                .violation { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+                .critical { border-left: 5px solid #ff0000; }
+                .serious { border-left: 5px solid #ff9900; }
+                .moderate { border-left: 5px solid #ffcc00; }
+                .minor { border-left: 5px solid #ffff00; }
+                .summary { background: #f5f5f5; padding: 15px; margin-bottom: 20px; }
+            </style>
+        </head>
+        <body>
+            <h1>Accessibility Audit Report</h1>
+            <div class="summary">
+                <h2>Summary</h2>
+                <p>URL: https://www.naukri.com/</p>
+                <p>Total Rules Checked: 4</p>
+                <p>Passes: 3</p>
+                <p>Violations: 1</p>
+            </div>
+            <h2>Violations</h2>
+            <div class="violation serious">
+                <h3><html> element must have a lang attribute</h3>
+                <p><strong>Impact:</strong> serious</p>
+                <p><strong>Rule ID:</strong> html-has-lang</p>
+                <p><strong>Description:</strong> Ensures every HTML document has a lang attribute</p>
+                <p><strong>Help URL:</strong> <a href="https://dequeuniversity.com/rules/axe/4.7/html-has-lang?application=axeAPI" target="_blank">https://dequeuniversity.com/rules/axe/4.7/html-has-lang?application=axeAPI</a></p>
+                <p><strong>Affected Elements:</strong></p>
+                <ul>
+                    
+                        <li>
+                            <p>Element: <html></p>
+                            <p>Suggested Fix: Fix any of the following:
+  The <html> element does not have a lang attribute</p>
+                        </li>
+                    
+                </ul>
+            </div>
+        </body>
+        </html>

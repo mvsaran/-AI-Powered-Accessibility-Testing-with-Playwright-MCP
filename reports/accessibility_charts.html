@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Audit Visualization</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .chart-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .chart-wrapper {
+            width: 45%;
+            min-width: 300px;
+            margin: 15px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .legend {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            border-radius: 3px;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .summary {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>LinkedIn Accessibility Audit Visualization</h1>
+        
+        <div class="summary">
+            <h2>Summary</h2>
+            <p>Date: September 24, 2025</p>
+            <p>Total Issues Found: 25</p>
+            <p>URL: linkedin.com/feed</p>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-wrapper">
+                <h2>Issue Severity Distribution</h2>
+                <canvas id="severityChart"></canvas>
+            </div>
+            <div class="chart-wrapper">
+                <h2>Issues by Category</h2>
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+
+        <div class="legend">
+            <h3>Severity Levels Description</h3>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #ff6384"></div>
+                <div>
+                    <strong>Critical (18):</strong> Issues that severely impact accessibility and must be fixed immediately
+                </div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #ff9f40"></div>
+                <div>
+                    <strong>Serious (2):</strong> Issues that significantly impact accessibility for many users
+                </div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #ffcd56"></div>
+                <div>
+                    <strong>Moderate (3):</strong> Issues that somewhat impact accessibility and should be addressed
+                </div>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #4bc0c0"></div>
+                <div>
+                    <strong>Minor (2):</strong> Issues that slightly impact accessibility but should still be considered
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data for the severity chart
+        const severityData = {
+            labels: ['Critical', 'Serious', 'Moderate', 'Minor'],
+            datasets: [{
+                data: [18, 2, 3, 2],
+                backgroundColor: [
+                    '#ff6384',
+                    '#ff9f40',
+                    '#ffcd56',
+                    '#4bc0c0'
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        // Data for the category chart
+        const categoryData = {
+            labels: ['Images', 'Interactive Elements', 'Headings', 'Color Contrast', 'ARIA'],
+            datasets: [{
+                label: 'Number of Issues',
+                data: [18, 3, 2, 1, 1],
+                backgroundColor: '#36a2eb',
+                borderColor: '#2e86c1',
+                borderWidth: 1
+            }]
+        };
+
+        // Configure and create the severity pie chart
+        const severityChart = new Chart(
+            document.getElementById('severityChart'),
+            {
+                type: 'doughnut',
+                data: severityData,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Distribution by Severity'
+                        }
+                    }
+                }
+            }
+        );
+
+        // Configure and create the category bar chart
+        const categoryChart = new Chart(
+            document.getElementById('categoryChart'),
+            {
+                type: 'bar',
+                data: categoryData,
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Issues'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Issues by Category'
+                        }
+                    }
+                }
+            }
+        );
+    </script>
+</body>
+</html>

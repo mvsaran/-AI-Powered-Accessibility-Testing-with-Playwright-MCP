@@ -1,0 +1,3 @@
+"Rule ID","Impact","Description","Elements","Suggested Fix"
+"html-has-lang","serious","Ensures every HTML document has a lang attribute","<html>","Fix any of the following:
+  The <html> element does not have a lang attribute"

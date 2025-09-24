@@ -1,0 +1,13 @@
+{
+  "name": "ai-accessibility-playwright",
+  "version": "1.0.0",
+  "description": "Automated accessibility testing with Playwright and axe-core",
+  "main": "linkedinAccessibilityTest.js",
+  "scripts": {
+    "test": "node linkedinAccessibilityTest.js"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.38.0",
+    "axe-core": "^4.10.3"
+  }
+}
